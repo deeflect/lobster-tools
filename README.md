@@ -5,49 +5,48 @@
 <h1 align="center">lobster.tools</h1>
 
 <p align="center">
-  curated directory for OpenClaw bot tools<br/>
-  <em>no slop. just the good shit.</em>
+  A curated directory for OpenClaw bot tools
 </p>
 
 <p align="center">
-  <a href="https://lobster.tools">live site</a> •
-  <a href="https://x.com/deeflectcom">twitter</a>
+  <a href="https://lobster.tools">Live Site</a> •
+  <a href="https://x.com/deeflectcom">Twitter</a>
 </p>
 
 ---
 
-![og image](assets/og-image.jpg)
+![lobster.tools](assets/og-image.jpg)
 
-## what is this
+## About
 
-A Product Hunt-style directory but specifically for OpenClaw ecosystem tools. Creators submit their stuff, I curate it, community discovers new tools.
+A Product Hunt-style directory for the OpenClaw ecosystem. Creators can submit their tools, I curate them, and the community can discover new stuff.
 
-The OpenClaw Discord was getting messy — good projects buried under memes. Needed a proper showcase.
+Built this because the OpenClaw Discord was getting messy. Good projects were getting buried. Needed a proper showcase with categories and search.
 
-## how it works
+## How It Works
 
-1. Sign in with X (we use your handle for attribution)
-2. Fill out the form — name, URL, screenshot
-3. I review it, approve the good ones
-4. Get featured if it's really solid
+1. Sign in with X (your handle is used for attribution)
+2. Fill out the form with name, URL, and screenshot
+3. I review submissions and approve the good ones
+4. Quality tools get featured on the homepage
 
-![browse page](screenshots/browse.jpg)
+![Browse page](screenshots/browse.jpg)
 
-## tech
+## Tech Stack
 
-| what | why |
-|------|-----|
-| **React 19** | latest hotness, concurrent features |
-| **Convex** | real-time db that actually makes sense. type-safe queries, file storage built-in |
-| **Clerk** | X oauth in like 10 minutes instead of fighting with NextAuth |
-| **Tailwind 4** | the vite plugin is stupid fast now |
-| **Vercel** | free tier handles everything |
+| Layer | Technology | Notes |
+|-------|------------|-------|
+| Frontend | React 19 + TypeScript | Using the new concurrent features |
+| Styling | Tailwind CSS 4 | The new Vite plugin is noticeably faster |
+| Database | Convex | Real-time by default, type-safe queries, file storage included |
+| Auth | Clerk | X/Twitter OAuth setup took about 10 minutes |
+| Hosting | Vercel | Edge deployment with analytics |
 
-### why convex over supabase?
+### Why Convex?
 
-honestly? DX. writing convex functions feels like writing typescript, not SQL strings. real-time just works — no subscription setup. and file uploads are one function call.
+Tried Supabase before but the DX with Convex is better for this use case. Writing queries feels like writing TypeScript instead of SQL strings. Real-time updates just work without setting up subscriptions. File uploads for screenshots are a single function call.
 
-### the schema
+### Database Schema
 
 ```typescript
 tools: {
@@ -65,7 +64,7 @@ categories: {
 }
 ```
 
-## categories
+## Categories
 
 - 🚀 Hosting
 - 🧠 Skills  
@@ -74,31 +73,31 @@ categories: {
 - 👥 Community
 - 📚 Resources
 
-## design notes
+## Design
 
-went for a magazine cutout / scrapbook vibe:
-- dashed selection frames
-- scattered pixel decorations  
-- mix of serif + sans-serif
-- playful angles
+Went for a magazine cutout / scrapbook aesthetic:
+- Dashed selection frames around featured items
+- Scattered pixel decorations  
+- Mix of serif and sans-serif typography
+- Playful angles on cards
 
-there's also a snake game in the footer because why not
+There's also a snake game hidden in the footer.
 
-![submit page](screenshots/submit.jpg)
+![Submit page](screenshots/submit.jpg)
 
-## what i learned
+## Lessons Learned
 
-- clerk's X oauth setup changed recently — "shared credentials" got deprecated, had to use custom app
-- convex is genuinely great for small projects. zero backend code
-- renamed categories twice before landing on ones that actually fit
+- Clerk's X OAuth recently deprecated "shared credentials", so you need to set up a custom Twitter app now
+- Convex is genuinely great for small projects. Zero backend code to maintain.
+- Had to rename categories twice before landing on ones that actually fit the tools being submitted
 
-## maybe later
+## Ideas for Later
 
-- [ ] upvoting
-- [ ] weekly newsletter of new tools
-- [ ] RSS feed
-- [ ] API for programmatic submissions
+- Upvoting system
+- Weekly newsletter of new tools
+- RSS feed
+- API for programmatic submissions
 
 ---
 
-built by [@deeflectcom](https://x.com/deeflectcom) for the [OpenClaw](https://openclaw.ai) community
+Built by [@deeflectcom](https://x.com/deeflectcom) for the [OpenClaw](https://openclaw.ai) community
