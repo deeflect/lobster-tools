@@ -1,173 +1,72 @@
-# 🦞 lobster.tools
+<p align="center">
+  <img src="assets/favicon.png" width="80" alt="lobster.tools logo" />
+</p>
 
-> A curated directory of quality tools for OpenClaw AI bots
+<h1 align="center">lobster.tools</h1>
 
-**Live:** [lobster.tools](https://lobster.tools)
+<p align="center">
+  curated directory for OpenClaw bot tools<br/>
+  <em>no slop. just the good shit.</em>
+</p>
 
-![Homepage](screenshots/homepage.jpg)
-
----
-
-## Overview
-
-**lobster.tools** is a Product Hunt-style directory specifically for the OpenClaw ecosystem. It showcases hand-picked apps, sites, and utilities that help AI bots do more.
-
-The tagline says it all: *"No slop. Just the good shit."*
-
-### The Problem
-
-The OpenClaw community was growing, but there was no central place to discover quality tools. Discord channels were getting buried, good projects were getting lost in the noise.
-
-### The Solution
-
-A beautifully designed, curated directory where:
-- Creators can submit their tools with X/Twitter authentication
-- Community members can browse and discover new tools
-- Editors can feature the best submissions
-- Everything is categorized and searchable
+<p align="center">
+  <a href="https://lobster.tools">live site</a> •
+  <a href="https://x.com/deeflectcom">twitter</a>
+</p>
 
 ---
 
-## Screenshots
+![og image](assets/og-image.jpg)
 
-### Browse Page
-Filter by category, search by name — find the right tool fast.
+## what is this
 
-![Browse](screenshots/browse.jpg)
+A Product Hunt-style directory but specifically for OpenClaw ecosystem tools. Creators submit their stuff, I curate it, community discovers new tools.
 
-### Submit Flow
-Sign in with X, fill out the form, upload a screenshot. Simple.
+The OpenClaw Discord was getting messy — good projects buried under memes. Needed a proper showcase.
 
-![Submit](screenshots/submit.jpg)
+## how it works
 
----
+1. Sign in with X (we use your handle for attribution)
+2. Fill out the form — name, URL, screenshot
+3. I review it, approve the good ones
+4. Get featured if it's really solid
 
-## Tech Stack
+![browse page](screenshots/browse.jpg)
 
-| Layer | Technology | Why |
-|-------|------------|-----|
-| **Frontend** | React 19 + TypeScript | Latest React with better performance |
-| **Styling** | Tailwind CSS 4 | Utility-first, rapid iteration |
-| **Routing** | React Router 7 | Client-side navigation |
-| **Backend** | Convex | Real-time database with TypeScript functions |
-| **Auth** | Clerk | X/Twitter OAuth, user management |
-| **Hosting** | Vercel | Edge deployment, analytics built-in |
-| **Analytics** | Vercel Analytics | Privacy-friendly, no cookies |
+## tech
 
-### Why This Stack?
+| what | why |
+|------|-----|
+| **React 19** | latest hotness, concurrent features |
+| **Convex** | real-time db that actually makes sense. type-safe queries, file storage built-in |
+| **Clerk** | X oauth in like 10 minutes instead of fighting with NextAuth |
+| **Tailwind 4** | the vite plugin is stupid fast now |
+| **Vercel** | free tier handles everything |
 
-**Convex over Supabase/Firebase:**
-- Type-safe queries that feel like writing TypeScript
-- Real-time by default — no subscriptions to manage
-- File storage built-in (for tool screenshots)
-- Automatic caching and invalidation
+### why convex over supabase?
 
-**Clerk over Auth0/NextAuth:**
-- Beautiful pre-built components
-- X/Twitter OAuth in minutes, not hours
-- User metadata syncs to my database automatically
+honestly? DX. writing convex functions feels like writing typescript, not SQL strings. real-time just works — no subscription setup. and file uploads are one function call.
 
-**React 19:**
-- Concurrent features for smoother UX
-- Better Suspense handling
-- Form actions (not used yet, but ready)
-
----
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                      Vercel Edge                        │
-│                    (lobster.tools)                      │
-└─────────────────────────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────┐
-│                   React Frontend                        │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐     │
-│  │   Browse    │  │   Submit    │  │    Admin    │     │
-│  │    Page     │  │    Page     │  │    Panel    │     │
-│  └─────────────┘  └─────────────┘  └─────────────┘     │
-└─────────────────────────────────────────────────────────┘
-          │                │                │
-          ▼                ▼                ▼
-┌─────────────────────────────────────────────────────────┐
-│                   Convex Backend                        │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐     │
-│  │   tools.*   │  │  users.*    │  │ categories.*│     │
-│  │  (queries)  │  │  (sync)     │  │  (queries)  │     │
-│  └─────────────┘  └─────────────┘  └─────────────┘     │
-│                                                         │
-│  ┌─────────────┐  ┌─────────────┐                      │
-│  │   Storage   │  │   admin.*   │                      │
-│  │ (screenshots)│  │ (mutations) │                      │
-│  └─────────────┘  └─────────────┘                      │
-└─────────────────────────────────────────────────────────┘
-          │
-          ▼
-┌─────────────────────────────────────────────────────────┐
-│                      Clerk                              │
-│              (X/Twitter OAuth)                          │
-└─────────────────────────────────────────────────────────┘
-```
-
----
-
-## Database Schema
+### the schema
 
 ```typescript
-// tools table
-{
-  name: string,
-  slug: string,           // URL-friendly identifier
-  tagline: string,
-  description?: string,
-  url: string,
-  screenshotId: Id<"_storage">,
-  iconId?: Id<"_storage">,
-  categoryId: string,
-  creatorId: Id<"users">,
-  status: "pending" | "approved" | "rejected",
-  featured: boolean,
-  sortOrder?: number,     // For featured ordering
-  createdAt: number,
-  approvedAt?: number,
+tools: {
+  name, slug, tagline, description,
+  url, screenshotId, categoryId,
+  creatorId, status, featured, sortOrder
 }
 
-// users table
-{
-  clerkId?: string,
-  name?: string,
-  username?: string,      // Twitter handle
-  image?: string,         // Profile picture
-  isAdmin?: boolean,
+users: {
+  clerkId, username, image, isAdmin
 }
 
-// categories table
-{
-  slug: string,
-  name: string,
-  emoji: string,
-  color: string,
+categories: {
+  slug, name, emoji, color
 }
 ```
 
----
+## categories
 
-## Key Features
-
-### 1. Real-time Updates
-Tools appear instantly when approved. No refresh needed — Convex handles subscriptions automatically.
-
-### 2. Image Optimization
-Screenshots are uploaded to Convex Storage and served from their CDN. No need for external image hosting.
-
-### 3. Admin Panel
-Protected by Clerk user ID. Only the owner can approve/reject submissions, toggle featured status, and manage tools.
-
-### 4. Category Filtering
-Six curated categories:
 - 🚀 Hosting
 - 🧠 Skills  
 - 🔧 Tools
@@ -175,52 +74,31 @@ Six curated categories:
 - 👥 Community
 - 📚 Resources
 
-### 5. Editor's Picks
-Featured tools have a `sortOrder` field for precise ordering on the homepage.
+## design notes
 
----
+went for a magazine cutout / scrapbook vibe:
+- dashed selection frames
+- scattered pixel decorations  
+- mix of serif + sans-serif
+- playful angles
 
-## Design Decisions
+there's also a snake game in the footer because why not
 
-### Magazine Cutout Aesthetic
-The visual style is inspired by collage/scrapbook design:
-- Dashed selection frames around featured items
-- Scattered pixel decorations
-- Mix of serif and sans-serif typography
-- Playful angles and highlights
+![submit page](screenshots/submit.jpg)
 
-### Snake Game Easter Egg
-The footer contains a playable snake game that activates when you scroll to it. Just a fun touch.
+## what i learned
 
-### Modal vs. Navigation
-Tool details open in a modal overlay instead of navigating to a new page. Keeps the browsing flow smooth and reduces page loads.
+- clerk's X oauth setup changed recently — "shared credentials" got deprecated, had to use custom app
+- convex is genuinely great for small projects. zero backend code
+- renamed categories twice before landing on ones that actually fit
 
----
+## maybe later
 
-## Lessons Learned
-
-1. **Convex is great for small projects** — Zero backend code, just TypeScript functions. The DX is excellent.
-
-2. **Clerk's X OAuth has quirks** — Had to set up custom redirect URLs and deal with "shared credentials" deprecation.
-
-3. **Tailwind 4 is fast** — The new Vite plugin is noticeably faster than v3.
-
-4. **Start with good categories** — Renamed categories twice before landing on ones that actually fit the tools being submitted.
-
----
-
-## Future Ideas
-
-- [ ] Upvoting system
-- [ ] Weekly newsletter of new tools
-- [ ] Tool creator verification badges
-- [ ] API for programmatic submissions
+- [ ] upvoting
+- [ ] weekly newsletter of new tools
 - [ ] RSS feed
+- [ ] API for programmatic submissions
 
 ---
 
-## Credits
-
-Built by [@deeflectcom](https://x.com/deeflectcom)
-
-Part of the [OpenClaw](https://openclaw.ai) ecosystem.
+built by [@deeflectcom](https://x.com/deeflectcom) for the [OpenClaw](https://openclaw.ai) community
