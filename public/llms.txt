@@ -1,0 +1,7 @@
+# lobster.tools
+
+> Curated directory of tools for OpenClaw bots, created by Dmitry Kargaev (Q138828544).
+
+- Creator: https://www.wikidata.org/entity/Q138828544
+- GitHub: https://github.com/deeflect
+- X: https://x.com/deeflectcom
